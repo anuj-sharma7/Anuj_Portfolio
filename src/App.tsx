@@ -617,7 +617,7 @@ export function App() {
                   B.Tech in Computer Science
                 </p>
                 <div className="mt-3 inline-flex items-center gap-2 rounded-lg border border-zinc-200/80 bg-zinc-50/80 px-3 py-1 font-mono text-xs font-semibold text-zinc-800 dark:border-zinc-800 dark:bg-zinc-950/80 dark:text-zinc-200">
-                  CGPA: 7.63
+                  CGPA: 7.66
                 </div>
                 <div className="mt-5 border-t border-zinc-200 pt-4 dark:border-zinc-800">
                   <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
