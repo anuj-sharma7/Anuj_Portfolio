@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -21,6 +21,7 @@ import { CommandPalette } from './components/CommandPalette';
 import { EngineeringTelemetry } from './components/EngineeringTelemetry';
 import { Hero3DVisual } from './components/Hero3DVisual';
 import { Navbar } from './components/Navbar';
+import { NeuralBackground } from './components/NeuralBackground';
 import { ProjectModal } from './components/ProjectModal';
 import { TiltGlassCard } from './components/TiltGlassCard';
 import {
@@ -41,8 +42,15 @@ const CATEGORIES: ProjectCategory[] = [
   'Geospatial & Edge',
 ];
 
+const HERO_ROLES = [
+  'Systems, Full-Stack & Applied AI Engineer',
+  'Deep RL & Mobile Edge Computing Researcher',
+  'Low-Latency Quant & Production ML Builder',
+];
+
 export function App() {
   const [dark, setDark] = useState(true);
+  const [roleIndex, setRoleIndex] = useState(0);
   const [commandOpen, setCommandOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<ProjectCategory>('All');
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
@@ -68,6 +76,13 @@ export function App() {
       root.classList.remove('dark');
     }
   }, [dark]);
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setRoleIndex((i) => (i + 1) % HERO_ROLES.length);
+    }, 3200);
+    return () => window.clearInterval(id);
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -131,6 +146,9 @@ export function App() {
         className="fixed left-0 right-0 top-0 z-50 h-[2px] origin-left bg-gradient-to-r from-emerald-500 via-cyan-400 to-emerald-400"
       />
 
+      {/* Interactive Neural Constellation Background */}
+      <NeuralBackground dark={dark} />
+
       {/* Ambient Background Mesh Orbs */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
         <div className="absolute -left-40 -top-40 h-96 w-96 rounded-full bg-emerald-500/10 blur-3xl dark:bg-emerald-500/15" />
@@ -161,9 +179,20 @@ export function App() {
               <h1 className="text-4xl font-bold tracking-tight text-zinc-950 sm:text-6xl dark:text-zinc-50">
                 {PROFILE.name}
               </h1>
-              <p className="mt-3 bg-gradient-to-r from-emerald-500 via-cyan-400 to-emerald-400 bg-clip-text font-mono text-base font-semibold text-transparent sm:text-lg">
-                {PROFILE.headline}
-              </p>
+              <div className="mt-3 h-7 overflow-hidden">
+                <AnimatePresence mode="wait">
+                  <motion.p
+                    key={HERO_ROLES[roleIndex]}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -12 }}
+                    transition={{ duration: 0.35, ease: 'easeOut' }}
+                    className="bg-gradient-to-r from-emerald-500 via-cyan-400 to-emerald-400 bg-clip-text font-mono text-base font-semibold text-transparent sm:text-lg"
+                  >
+                    {HERO_ROLES[roleIndex]}
+                  </motion.p>
+                </AnimatePresence>
+              </div>
               <p className="mt-4 text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-400">
                 {PROFILE.subheadline}
               </p>
@@ -422,15 +451,19 @@ export function App() {
             Research Internships & Engineering Roles
           </h2>
 
-          <div className="mt-8 space-y-5">
+          <div className="relative mt-8 space-y-6 pl-6 before:absolute before:bottom-4 before:left-[7px] before:top-4 before:w-[2px] before:bg-gradient-to-b before:from-emerald-500 before:via-cyan-500/50 before:to-transparent">
             {EXPERIENCES.map((exp, idx) => (
               <motion.div
                 key={exp.id}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, x: -16 }}
+                whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.45, delay: idx * 0.08 }}
+                className="relative"
               >
+                <span className="absolute -left-[23px] top-6 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-emerald-400 bg-zinc-950 shadow-[0_0_12px_rgba(16,185,129,0.7)]">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+                </span>
                 <TiltGlassCard className="p-6">
                   <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
                     <div>
